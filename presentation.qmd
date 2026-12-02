@@ -1,5 +1,7 @@
 ---
-title: "Project title"
+title: "Inside or outside tomorrow?"
+subtitle: "Forecasting DC's bad-air days for outdoor practice"
+author: "Khushi Sankar, Lyla Benyar, Funto · AII 600 · 9 December 2026"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +13,65 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+::: {style="font-size: 1.6em; line-height: 1.3; margin-top: 1em;"}
+**Move practice inside the day after DC's air tops 35.4 µg/m³, and on July 4 and 5.**
 
-## Reason
+Every other day, practice outside.
+:::
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+::: {style="margin-top: 1.5em; color: #555;"}
+The rule underneath: move inside whenever the chance that tomorrow's PM2.5 exceeds 35.4 µg/m³ is above 10%.
+:::
+
+::: {.notes}
+We forecast tomorrow's PM2.5 for a high-school athletic director who decides each evening whether tomorrow's practice moves inside. Our recommendation: inside on the day after a bad-air day, and on July 4 and 5. Every other day, outside.
+:::
+
+## Reason {style="font-size: 0.85em;"}
+
+- A missed bad-air day costs about **\$900**; an unneeded move inside costs **\$100**. So move inside once the chance of bad air passes **10%**.
+- In 2015–2021, the day after a bad day was bad **20%** of the time, July 4–5 **29%** (fireworks). On any other day the forecast's chance stayed at about **5%** or less.
+- Scored on 2022–2024, years the model was not fitted on:
+
+| Rule | Cost, 3 years | Bad-air days missed |
+|---|---|---|
+| Never move inside | \$5,400 | 6 of 6 |
+| Tomorrow looks like today | \$3,000 | 3 of 6 |
+| Our forecast alone | \$3,700 | 4 of 6 |
+| **Our rule** | **\$2,500** | **2 of 6** |
+
+::: {.notes}
+The costs set the threshold, not accuracy: at a ten percent chance, nine hundred times p equals a hundred times one minus p. Our regression on the log of yesterday's reading and the season is accurate on ordinary days, but it pulls bad days back toward normal too fast and cannot see fireworks. In the training years the day after a bad day was bad 20 percent of the time and July 4th and 5th 29 percent, both above ten percent. On 2022 to 2024 the rule cost 2,500 dollars, against 3,000 for assuming tomorrow looks like today. Note we wrote the rule after seeing the preliminary score; a year-by-year check inside 2015 to 2021 gives the same ordering.
+:::
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+::: {style="font-size: 1.4em; line-height: 1.35; margin-top: 0.8em;"}
+On a day we say "outside", the chance of bad air is about **1 in 500**.
 
-## Value
+That is about **one bad-air practice every 18 months**, roughly **\$600 a year**.
+:::
 
-What it is worth to be less wrong, in the units of the loss.
+::: {style="margin-top: 1.2em; color: #555;"}
+Both misses in 2022–2024 were the first day of wildfire smoke after clean air (7 and 28 June 2023). Yesterday's air cannot see smoke coming. The rule also costs about two unneeded indoor days a year (\$234).
+:::
+
+::: {.notes}
+On 1,083 held-out days the rule said outside, and two of those had bad air: the first days of the Canadian smoke in June 2023. That is the risk the director carries: about one in five hundred outside days, one bad practice every eighteen months, about 600 dollars a year.
+:::
+
+## Value of being less wrong
+
+::: {style="font-size: 1.35em; line-height: 1.35; margin-top: 0.8em;"}
+A perfect forecast would save **\$835 a year**: the most any better forecast can be worth here.
+
+**\$600 a year** of that is smoke arriving on a clean day. Add a smoke forecast (NOAA or AirNow) only if it costs less than that and catches those days.
+:::
+
+::: {style="margin-top: 1.2em; color: #555;"}
+Limit: the label is a midnight-to-midnight average, so a July 4 "bad day" may be fireworks after dark. Hourly data would show whether an afternoon practice on July 4 needs to move at all.
+:::
+
+::: {.notes}
+Perfect foresight costs nothing, so the gap of 835 dollars a year is the cap on what a better forecast is worth. Most of it, 600 dollars, is smoke arriving out of clean air, which is the case for a smoke-forecast input. The main limit: our label is a daily average, and July 4th's bad average comes from fireworks after dark, so with hourly data the July 4th move might become "end before dark".
+:::

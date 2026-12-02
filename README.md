@@ -73,4 +73,4 @@ R or Python. Use the language you can explain. AI assistants are allowed. On you
 
 ## AI use
 
-Claude (Anthropic) helped write `build_data.py`, the analysis code in `analysis.ipynb`, the fixes to `decision_rule.py`, and drafts of the `decisions.md` entries. The team checked and ran everything on `main`.
+Claude (Anthropic) helped write `build_data.py`, the analysis code and text in `analysis.ipynb`, the fixes to `decision_rule.py`, drafts of the `decisions.md` entries, and `presentation.qmd`. The team checked and ran everything on `main`.
